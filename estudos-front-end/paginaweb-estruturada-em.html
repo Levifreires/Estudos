@@ -1,0 +1,169 @@
+<!DOCTYPE html> <!-- primeiro elemento do documento informando ao computador que ele segue essa versão -->
+<html lang: "pt-BR"> <!-- define o idioma principal da página-->
+<head> <!-- guarda metadados e configurações importantes antes do conteúdo principal a ser exebido-->
+    <meta charser = "ITF-8"> <!--informa o formato de navegação e caracteries corretos para o navegador -->
+    <meta name ="viewport" content="width"=device-width, initial-scale="1.0"> <!-- para instruir o navegador a ajustar a largura e a 
+    escala da página web ao tamanho da tela do dispositivo em que ela está sendo aberta-->
+   <title> minha página </title> <!--define o título que ira aparecer no link do navegador e sera encontrado pelas pesquisas web--> 
+</head>
+
+<body> <!-- tag que define o corpo de uma página -->
+    <h1> bem vindo ao html 5 </h1> <!-- tag define títulos e subtitulos--> 
+    <p> este é um paragráfo de exemplo </p> <!-- tag que indica paragráfos de texto -->
+
+</body>
+</html>
+
+<h1> títulos </h1>
+<h2> subtítulos </h2>
+<h3> título de seção</h3>
+
+<p> este é um paragráfo que pode conter <strong> texto em negrito </strong> e <em> texto em italico </em> . </p>
+
+<!--lista não ordenada -->
+<ul>
+    <li> item 1 </li>
+    <li> item 2 </li>
+    <li> item 3 </li>
+</ul>
+
+
+<!--lista ordenada-->
+
+<ol>
+    <li> primeiro passo </li>
+    <li> segundo passo </li>
+    <li> terceiro passo </li>
+</ol>
+
+<!--tabelas -->
+
+<table> 
+    <thead>
+        <tr>
+           
+            <th> nome </th>
+            <th>idade</th>
+            <th> cidade </th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td> joão </td>
+            <td> 25 </td>
+            <td> são paulo </td>
+        </tr>
+    </tbody>
+</table>
+
+<!--ELEMENTOS SEMÂNTICOS E FORMULÁRIOS -->
+<article>  <!--uma composição independete em uma página -->
+    <header> <!--representa um grupo de suporte introdutório ou navegacional. Pode 
+    conter alguns elementos de cabeçalho mas também outros elementos como um logo, 
+    seções de cabeçalho, formulário de pesquisa, e outros.-->
+        <h1> título do arquivo </h1>
+        <time datatime="2024-03-15"> 15 de março de 2024 </time>
+    </header>
+
+    <section> <!--representa uma seção genérica contida em um documento HTML, geralmente com um título, 
+    quando não existir um elemento semântico mais específico para representá-lo. Por exemplo,
+    um menu de navegação deve estar dentro um elemento <nav>, mas uma lista de resultados de pesquisa ou a exibição de um mapa
+ e seus controles não possuem elementos específicos, e podem ser colocados dentro de uma <section>.-->
+        <h2> introdução </h2>
+        <p> conteúdo introdutório ...</p>
+    </section>
+
+    <section>
+        <h2> desenvolvimento </h2>
+        <p> desenvolvimento do conteúdo</p>
+    </section>
+
+    <footer>
+        <p> autor: levi gomes </p>
+    </footer>
+</article>
+
+
+<!-- hierarquia de conteúdo e outline -->
+<!-- a estrutura hierarquica é fundamental para criar um esboço lógico do documento -->
+
+<main>
+    <h1> desenvolvimento front-end </h1>
+
+    <section> 
+        <h2> fundamentos </h2>
+        <article> 
+            <h3> html5 </h3>
+            <p>conteúdo sobre HTML5 </p>
+        </article>
+
+        <article>
+            <h3> CSS3 </h3>
+            <p> conteúdo sobre CSS3 ... </p>
+        </article>
+    </section>
+
+    <aside>
+        <h2> recursos adicionais </h2>
+        <p> links e matériais complementares </p>
+    </aside>
+</main>
+
+<!--formulários HTML: interação e validação -->
+<!-- é o principal meio de interação entre usuário e aplicação WEB introduzindo novos tipos de input entrada de dados
+ atributos de validação elementos para melhorar a iteração do usuário -->
+
+ <!--tipos de inputs modernos-->
+
+ <form> <!-- indica uma seção com controles/elementos interativos para envio de informação -->
+    <fieldset> <!-- usado para agrupar vários controles bem como rotúlos () dentro de um formulário WEB -->
+        <legend> informações pessoais </legend> <!--legenda para o conteúdo do <fildset> -->
+                <label for="nome"> nome completo: </label> <!-- representa uma legenda para um item em uma interfaçe de usuário -->
+                <input type="text" id="nome" name="nome" required> <!--mecanismo para a entrada de dados pelo usuário 
+                com uma ampla gama de dados de entrada e widgets de controle -->
+                <label for="email"> Email: </label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="telefone"> telefone: </laber>
+                <input type="tel" id="telefone" nome="telefone"
+                    pattern="[0-9]{2} - [0-9]{5} - [0-9]{4}">
+                
+                <label for="nascimento"> data de nascimento: </label>
+                <input type="date" id="nascimento" name="nascimento">
+
+                <label for="idade"> idade: </label>
+                <input type="number" id="idade" name="idade"
+                    min="18" max="120">
+
+    </fieldset> 
+
+    <fieldset>
+        <legend> Preferências: </legend>
+
+        <label for="cor"> Cor favorita:</label>
+        <input type="color" id="cor" name="cor">
+
+        <label for="volume"> Volume: </label>
+        <input type="range" id="volume" nome="volume"
+            min="0" max="100" value="50">
+    </fieldset>
+
+    <button type="submit"> Enviar </button>
+
+ </form>
+
+ <!-- ELEMENTOS INTERATIVOS AVANÇADOS -->
+
+ <details> <!-- widtget de informação no qual o conteúdo só aparece quando o widtget é aberto um rótulo deve ser indicado -->
+    <summary> clique para ver mais informações </summary> <!--usado para especificar um resumo ou legenda para uma caixa de informaçao
+    de um elemento-->
+    <p> conteúdo adicional que aparece quando espandido </p>
+ </details>
+
+ <datalist id="navegadores"> <!-- conjuto de elementos que representa opções permitidas ou recomendadas para seleção dentro de outros 
+    controles-->
+
+    <option value="chrome"></option> <!--define o item contido em um elemento -->
+    <option value="firefox"></option> 
+ </datalist>    

@@ -1,0 +1,221 @@
+/* o css é o que da estilo a página, define sua aparencia, cores,fontes, tamanhos, etc. é usado como complemento do código html
+-sintaxe da linguagem css: segue um padrão lógico baseado em seletores, propriedades e valores. */
+
+/* seletor {
+    propriedade: valor;
+    propriedade: valor;
+} */
+
+/* exemplo prático*/
+h1 { 
+    color: #2c3e50; /*cor do texto*/
+    font-size: 2.5rem; /*tamanho da fonte*/
+    font-weight: 700; /*peso da fonte */
+    text-align: center; /*alinhamento do texto*/
+    margin-bottom: 1,5rem; /*margem inferior*/
+}
+
+p1 {
+    color: #2c3e50; 
+    font-size: 1.55rem;
+    font-weight: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* SELETORES, PROPRIEDADES E ORGANIZAÇÃO MÔDULAR 
+seletores: são os elementos html que serão estilizados, podem ser tags, classes ou ids.
+principais tipos de seletores: */
+
+/* seletor de elemento */
+article {
+    background-color: #f8f9fa; /*cor de fundo*/
+    padding: 2rem; /*espaçamento interno*/
+    border-radius: 8px; /*arredondamento das bordas*/
+}
+
+
+/*seletor de classe */
+.destaque {
+    background-color: #e74c3c; /*cor de fundo*/
+    color: #fff; /*cor do texto */ 
+    padding: 0.5rem 1rem; /*espaçamento interno*/
+}
+
+/*seletor de id */
+#cabeçario-principal {
+    background: linear-gradient (135deg, #667eea 0%, #764ba2 100%); /*gradiente de cor , transição de uma cor para outra*/
+    min-height: 60vh; /*altura mínima da seção*/
+}
+
+/*seletores descendentes: são usados para estilizar elementos que estão dentro de outros elementos, criando uma hierarquia de estilos. */
+nav ul li a {
+    display: inline-block; /* exibe os links como blocos em linha */
+    margin-right: 2rem; /* espaçamento entre os links */
+}
+
+/*peseudo classes e pseudo elementos: usados para estilizar elementos em estados específicos ou para adicionar conteúdo antes ou depois de 
+um elemento. */
+link-navegação { 
+    color: #3498db; /* cor do link */
+    text-decoration: none; /* remove o sublinhado do link */
+    transition: color 0.3s ease; /* adiciona uma transição suave na cor do link */
+}
+
+link-navegação:hover {
+    color: #2980b9; /* muda a cor do link ao passar o mouse */
+}
+
+link-navegação::after {
+    content: ' '; /* adiciona um conteúdo após o link */
+    position: absolute; /* posiciona o conteúdo de forma absoluta */
+    bottom: -2px; /* posiciona o contéudo 2px abaixo do link */
+    width: 0; /* define a largura inicial do conteúdo */
+    height: 2px; /* define a altura do conteúdo */
+    background-color: #3498db; /* define a cor de fundo do conteúdo */
+    transition: width 0.3s ease; /* adiciona uma transição suave na largura do conteúdo */
+
+}
+
+link-navegação:hover::after {
+    width: 100%; /* expande a largura do conteúdo para 100% ao passar o mouse */
+
+}
+
+
+/* FLEXBOX: é um modelo de layout que permite organizar elementos em uma direção (linha ou coluna) e distribuir o espaço entre eles
+de forma eficiente.*/
+
+.container-flex {
+    display: flex; /* define o container como um flex container */
+    justify-content: space-between; /* distribui o espaço entre os elementos */
+    align-items: center; /* alinha os elementos no centro do container */
+    flex-wrap: wrap; /* permite que os elemeentos quebrem a linha se necessário */
+    gap: 1.5rem; /* define espaçamento entre os elementos */
+
+}
+
+.item-flex {
+    flex: 1 1 300px; /* define a flexibilidade do item, permitindo que ele cresça e encolha conforme necessário */
+    background-color: #ffff;
+    padding: 1.5rem; /* define o espaçamento interno do item */
+    border-radius: 8px; 
+
+}
+
+/* GRID LAYOUT: É um modelo bidmensional que permite organizar elementos em linhas e colunas, facilitando a criação de layouts complexos. */
+
+grid.principal {
+    display: grid; /* define o container como um grid container */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* define o número de colunas e o tamanho mínimo e máximo das colunas */
+    grid-gap: 2rem; /* define o espaçamento entre as células do grid */
+}
+
+.layout-pagina { 
+    display: grid; 
+    grid-template-areas:
+        "header header"
+        "sidebar main nav"
+        "footer footer";
+    grid-template-columns: 200px 1fr; 
+    grid-template-rows: auto 1fr auto; /* define o tamanho das linhas do grid */
+    min-height: 100vh; /* define a altura mínima do grid */
+}
+
+/* MENUS E ELEMENTOS DE NAVEGAÇÃO*/
+    /* ESTILIZAÇÃO DE MENUS HORIZONTAL*/
+
+.menu-horizontal {
+    background:rgba(225,225, 225, 0.95);
+    backdrop-filter: blur (10px);
+    position:stikcy;    
+    top:0;
+    z-index: 1000;
+}
+
+.menu-lista {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 60px;
+
+}
+
+.menu-link{
+    display: block;
+    padding: 1rem 1.5rem;
+    color: #2c3e50;
+    text-decoration: none;
+    transition: all.3s ease;
+
+}
+.menu-link:hover {
+    color: #3498db;
+    transform: translatey(-2px);
+
+}
+
+
+/*ESTILIZAÇÃO DE MENUS VERTICAIS */
+
+/*OFERECE EXELENTE ORGANIZAÇÃO HIERÁRQUICA:*/
+
+.menu-vertical {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: linear-gradient(180deg, #2ce350 0%, #34495e 100%);
+    transform: translatex(-100%);
+    transition: transform 0.3s ease;
+
+}
+
+.menu-vertical.aberto { 
+    transform: translatex(0);
+}
+
+.menu-vertical-link {
+    display: flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+}
+
+.menu-vertical-link:hover {
+    background-color:rgba(52, 152, 219, 0.l);
+    color: #3498db;
+
+}
+
+/*ESTILIZAÇÃO DE CAMPOS DE ENTRADA DE DADOS */
+.campo-entrada{
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 2px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline:none; /* */
+}
+
+.campo-entrada:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba (52, 152, 129, 0.1);
+
+}
+
+.campo-entrada:valid {
+    border-color: #27ae69; 
+}
+
+.campo-entrada:invalid:not(placeholder-shown) {
+    border-color: #e74c3c;
+
+}
+
